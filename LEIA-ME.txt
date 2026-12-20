@@ -1,0 +1,32 @@
+PROJETOR DE LETRAS — APLICATIVO WINDOWS
+
+Esta pasta contém o projeto Electron criado a partir do HTML enviado.
+Biblioteca incorporada preservada: 760 músicas.
+
+TESTAR NO WINDOWS
+1. Instale o Node.js LTS (https://nodejs.org/).
+2. Extraia esta pasta para um local fixo.
+3. Abra o Prompt de Comando dentro da pasta "Projetor_de_Letras_Windows".
+4. Execute:
+   npm install
+   npm start
+
+GERAR O INSTALADOR
+Depois de testar:
+   npm run dist
+
+O instalador será criado dentro da pasta "dist".
+O instalador é para Windows 64 bits.
+
+COMO FUNCIONA
+- O painel principal é aberto no monitor principal do Windows.
+- O aplicativo fornece ao HTML a lista real de monitores do Windows.
+- As janelas de projeção e retorno são abertas sem moldura do navegador,
+  em tela cheia, no monitor correspondente às coordenadas selecionadas.
+- As configurações e músicas continuam usando o armazenamento local do app.
+
+OBSERVAÇÕES
+- A primeira execução de "npm install" precisa de internet para baixar Electron.
+- Este pacote contém o projeto-fonte e o gerador do instalador; não é ainda
+  um .exe compilado.
+- Faça um backup do HTML original antes de testar.
