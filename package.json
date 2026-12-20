@@ -1,7 +1,7 @@
 {
   "name": "projetor-de-letras",
   "version": "1.0.0",
-  "description": "Projetor de letras com painel, projeção e retorno em múltiplos monitores",
+  "description": "LOGOS Worship — letras, Bíblia ACF e projeção em múltiplos monitores",
   "main": "main.cjs",
   "author": "Projeto do usuário",
   "license": "UNLICENSED",
@@ -15,7 +15,7 @@
   },
   "build": {
     "appId": "br.projetordeletras.app",
-    "productName": "Projetor de Letras",
+    "productName": "LOGOS Worship",
     "directories": {
       "output": "dist"
     },
@@ -23,7 +23,8 @@
       "main.cjs",
       "preload.cjs",
       "app/**/*",
-      "package.json"
+      "package.json",
+      "acf.json"
     ],
     "win": {
       "target": [
