@@ -111,6 +111,7 @@ button:hover,.btn:hover{border-color:var(--ac)}
 .bible-quick-results button:hover{background:#76552a}
 .bible-quick-hint{text-align:center;color:#aaa;font-size:12px;margin-top:14px}
 .bible-ref-projection{position:absolute;left:0;right:0;bottom:3.5%;text-align:center;color:#fff;font:600 clamp(18px,2vw,34px) "Segoe UI",sans-serif;text-shadow:0 2px 8px #000;pointer-events:none}
+body.bible-mode{grid-template-columns:0 minmax(0,1fr) 0}body.bible-mode .side,body.bible-mode .rp{display:none}
 @media(max-width:1100px){.bible-layout{grid-template-columns:1fr}.bible-reading{max-height:35vh}}
 
 </style>
@@ -1120,8 +1121,9 @@ const bibleEl=id=>document.getElementById(id);
 function bibleSetMode(on){
   if(!!on===bibleMode)return;
   bibleMode=!!on;
-  document.querySelectorAll('.mid > :not(#bibleWorkspace)').forEach(el=>el.hidden=bibleMode);
-  bibleEl('bibleWorkspace').hidden=!bibleMode;
+  document.querySelectorAll('.mid > :not(#bibleWorkspace):not(#bibleQuick)').forEach(el=>el.style.display=bibleMode?'none':'');
+  bibleEl('bibleWorkspace').style.display=bibleMode?'block':'none';
+  document.body.classList.toggle('bible-mode',bibleMode);
   bibleEl('modoBiblia').classList.toggle('active',bibleMode);
   bibleEl('modoMusicas').classList.toggle('active',!bibleMode);
   bibleEl('bibleQuick').classList.remove('open');
