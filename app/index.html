@@ -1112,11 +1112,13 @@ if(localStorage.getItem('holyrics_import_v1') !== '1'){
 preencherLib(); montar();
 
 /* ---------- Módulo Bíblia ACF ---------- */
+var bibleProjectRef='';
 let bibleMode=false, bibleBooks=[], bibleBook=null, bibleChapter=0, bibleVerse=0;
-let bibleStage='book', bibleBuffer='', biblePreviewReady=false, bibleSongSnapshot=null, bibleProjectRef='';
+let bibleStage='book', bibleBuffer='', biblePreviewReady=false, bibleSongSnapshot=null;
 const bibleNorm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const bibleEl=id=>document.getElementById(id);
 function bibleSetMode(on){
+  if(!!on===bibleMode)return;
   bibleMode=!!on;
   document.querySelectorAll('.mid > :not(#bibleWorkspace)').forEach(el=>el.hidden=bibleMode);
   bibleEl('bibleWorkspace').hidden=!bibleMode;
@@ -1149,12 +1151,12 @@ function bibleButton(label,sub,fn,selected=false){
 }
 function bibleRenderBooks(){
   const box=bibleEl('bibleBooks');box.innerHTML='';
-  bibleBooks.forEach((b,i)=>box.appendChild(bibleButton(b.abbrev.toUpperCase(),b.name,()=>{bibleBook=i;bibleChapter=0;bibleVerse=0;bibleRenderBooks();bibleRenderChapters();bibleRenderVerses();},bibleBook===i)));
+  bibleBooks.forEach((b,i)=>box.appendChild(bibleButton(b.abbrev.toUpperCase(),b.name,()=>{bibleBook=i;bibleChapter=0;bibleVerse=0;bibleEl('biblePreview').hidden=true;bibleRenderBooks();bibleRenderChapters();bibleRenderVerses();},bibleBook===i)));
 }
 function bibleRenderChapters(){
   const box=bibleEl('bibleChapters');box.innerHTML='';
   if(bibleBook===null){box.textContent='Escolha um livro.';return;}
-  bibleBooks[bibleBook].chapters.forEach((v,i)=>box.appendChild(bibleButton(String(i+1),'Capítulo',()=>{bibleChapter=i;bibleVerse=0;bibleRenderChapters();bibleRenderVerses();},bibleChapter===i)));
+  bibleBooks[bibleBook].chapters.forEach((v,i)=>box.appendChild(bibleButton(String(i+1),'Capítulo',()=>{bibleChapter=i+1;bibleVerse=0;bibleEl('biblePreview').hidden=true;bibleRenderChapters();bibleRenderVerses();},bibleChapter===i+1)));
 }
 function bibleRenderVerses(){
   const grid=bibleEl('bibleVerseGrid'),list=bibleEl('bibleVerses');
