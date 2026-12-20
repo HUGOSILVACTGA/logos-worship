@@ -5,7 +5,7 @@ const path = require('path');
 contextBridge.exposeInMainWorld('logosBible', {
   load: async () => {
     const raw = await fs.readFile(path.join(__dirname, 'acf.json'), 'utf8');
-    return JSON.parse(raw.replace(/^\\uFEFF/, ''));
+    return JSON.parse(raw.replace(/^\uFEFF/, ''));
   }
 });
 
