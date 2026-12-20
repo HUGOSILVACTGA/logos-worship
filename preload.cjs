@@ -1,4 +1,13 @@
 const { contextBridge, ipcRenderer } = require('electron');
+const fs = require('fs').promises;
+const path = require('path');
+
+contextBridge.exposeInMainWorld('logosBible', {
+  load: async () => {
+    const raw = await fs.readFile(path.join(__dirname, 'acf.json'), 'utf8');
+    return JSON.parse(raw.replace(/^\uFEFF/, ''));
+  }
+});
 
 async function getScreenDetails() {
   const screens = await ipcRenderer.invoke('projector:list-displays');
