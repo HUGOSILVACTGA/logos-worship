@@ -1216,7 +1216,8 @@ function bibleQuickRender(){
 }
 function bibleChooseBook(){
   if(bibleBook===null)return;
-  bibleStage='chapter';bibleBuffer='';bibleRenderBooks();bibleRenderChapters();bibleQuickOpen();
+  bibleChapter=0;bibleVerse=0;bibleEl('biblePreview').hidden=true;
+  bibleStage='chapter';bibleBuffer='';bibleRenderBooks();bibleRenderChapters();bibleRenderVerses();bibleQuickOpen();
 }
 function bibleProjectSelected(){
   if(bibleBook===null||!bibleChapter||!bibleVerse)return;
